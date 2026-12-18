@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="google-site-verification" content="8lbMaGzcDZGUxVpevJNavLHuetx6MUfW6rPjpNJa4oc" />
+<meta charset="utf-8">
+<title>حاسبة الدرجات والإعفاء</title>
+<meta name="claude:search" content="حاسبة درجات مدرسية عراقية للأول والثاني المتوسط والرابع والخامس الإعدادي، مع اختيار نوع المدرسة (متميزين أو عادية). تُدخل درجات الشهرين ونصف السنة لكل مادة فتحسب السعي السنوي والمعدل العام وتبين الإعفاء الفردي أو العام. مصممة للموبايل وتحفظ الدرجات في المتصفح.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F7F1;--card:#fff;--ink:#14301F;--mut:#587063;--line:#D5E3D3;--g:#1F6B3F;--soft:#E4F0E2;--ok:#17703B;--okbg:#DDF3E4;--bad:#B3261E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A13;--card:#16251B;--ink:#E6F0E7;--mut:#9DB5A4;--line:#27402F;--g:#5FBF85;--soft:#1D3325;--ok:#7FE0A4;--okbg:#17402A;--bad:#FF8A80}}
+:root[data-theme="dark"]{--bg:#0F1A13;--card:#16251B;--ink:#E6F0E7;--mut:#9DB5A4;--line:#27402F;--g:#5FBF85;--soft:#1D3325;--ok:#7FE0A4;--okbg:#17402A;--bad:#FF8A80}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;overflow-x:hidden}
+header{background:#124A2A;color:#fff;padding:22px 16px}
+header h1{margin:0;font-size:clamp(22px,6vw,32px);line-height:1.3}
+header p{margin:4px 0 0;color:#BFE3CC;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:14px 6px 44px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pick label{display:grid;gap:2px;font-weight:500;font-size:13px;color:var(--mut);min-width:0}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 10px;height:46px;width:100%;min-width:0}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.box small{display:block;color:var(--mut);font-size:12px;line-height:1.4}
+.box strong{font-size:22px;line-height:1.4}
+.box.ok{background:var(--okbg);border-color:var(--ok)}
+.box.ok strong{color:var(--ok)}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{border:1px solid var(--line);padding:2px 1px;text-align:center;font-size:10.5px;line-height:1.25;overflow:hidden}
+thead th{background:var(--soft);font-weight:700;padding:5px 1px}
+td.sub{position:relative;padding:0}
+td.sub textarea{display:block;width:100%;height:38px;border:0;background:transparent;color:inherit;font:600 11px/1.25 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;resize:none;padding:3px 3px 3px 14px;text-align:start;overflow:hidden}
+.x{position:absolute;left:0;top:0;width:18px;height:18px;line-height:16px;font-size:15px;border:0;background:none;color:var(--bad);padding:0;cursor:pointer}
+input.g{display:block;width:100%;height:34px;border:1px solid var(--line);border-radius:5px;padding:0;font:inherit;font-size:12px;text-align:center;background:var(--card);color:var(--ink);min-width:0}
+input.g.bad{border-color:var(--bad)}
+td.calc{background:var(--soft);font-weight:700}
+td.st{font-weight:700;color:var(--mut)}
+td.st.y{color:var(--ok);background:var(--okbg)}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #B8860B;outline-offset:2px}
+.bar{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;background:var(--g);color:#fff;border:0;border-radius:10px;padding:0 14px;height:46px;font:inherit;font-weight:700;cursor:pointer}
+.btn.o{background:none;color:var(--bad);border:1px solid var(--bad)}
+.note{margin-top:18px;color:var(--mut);font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.note b{color:var(--ink)}
+.by{text-align:center;color:var(--mut);font-size:15px;margin-top:26px}
+.by b{color:var(--g)}
+@media (min-width:700px){
+.sum{grid-template-columns:repeat(4,1fr)}
+.pick{max-width:520px}
+th,td{font-size:15px;padding:6px 4px}
+input.g{height:40px;font-size:16px}
+td.sub textarea{font-size:15px;height:50px;padding-left:22px}
+.x{width:22px;height:22px;font-size:18px}
+}
+</style>
+</head>
+<body>
+<header><h1>حاسبة الدرجات والإعفاء</h1><p>أدخل الدرجة عند استلامها وسيحسب الموقع الباقي</p></header>
+<main>
+<div class="pick"><label>الصف<select id="selg"></select></label><label>نوع المدرسة<select id="sels"><option value="d">ثانوية متميزين</option><option value="r">مدرسة عادية</option></select></label></div>
+<div class="sum" id="sum"></div>
+<table>
+<colgroup><col style="width:18%"><col style="width:9.25%"><col style="width:9.25%"><col style="width:9.25%"><col style="width:9.25%"><col style="width:9.25%"><col style="width:9.25%"><col style="width:9.25%"><col style="width:9.25%"><col style="width:8%"></colgroup>
+<thead>
+<tr><th rowspan="2">المادة</th><th colspan="3">الفصل الأول</th><th rowspan="2">نصف السنة</th><th colspan="3">الفصل الثاني</th><th rowspan="2">السعي السنوي</th><th rowspan="2">الإعفاء</th></tr>
+<tr><th>شهر 1</th><th>شهر 2</th><th>معدل</th><th>شهر 1</th><th>شهر 2</th><th>معدل</th></tr>
+</thead>
+<tbody id="tb"></tbody>
+</table>
+<div class="bar"><button class="btn" id="add">+ إضافة مادة</button><button class="btn o" id="rst">مسح كل الدرجات</button></div>
+<div class="note">
+<b>طريقة الحساب:</b> معدل كل فصل = (الشهر الأول + الشهر الثاني) ÷ 2. السعي السنوي = (معدل الفصل الأول + نصف السنة + معدل الفصل الثاني) ÷ 3. الدرجة التي كسرها 0.6 فأكثر تُجبر إلى الأعلى. «يؤدي» يعني يؤدي الامتحان النهائي، و«معفي» يعني معفي منه.<br>
+<b>الإعفاء الفردي:</b> سعي سنوي 90 فأكثر في المادة، وتصير درجتها هي النهائية. <b>الإعفاء العام:</b> المعدل العام 85 فأكثر وأقل درجة 75 فأكثر.<br>
+هذه الشروط حسب ما نشرته وزارة التربية في السنوات الأخيرة. تأكد من مدرستك لأنها قد تتغير. قوائم المواد مأخوذة من الكتب المنهجية المعتمدة، ومدارس المتميزين تضيف اللغة الفرنسية. أسماء المواد قابلة للتعديل (أضف أو احذف حسب مدرستك). لكل صف ونوع مدرسة درجات محفوظة بشكل منفصل في هذا المتصفح فقط.
+</div>
+<p class="by">صنع بواسطة <b>سيف بلال اسماعيل</b></p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const MD=['التربية الإسلامية','اللغة العربية','اللغة الإنجليزية','الرياضيات','الفيزياء','الكيمياء','الأحياء','الاجتماعيات','التربية الأخلاقية','الحاسوب'];
+const SC=['التربية الإسلامية','اللغة العربية','اللغة الإنجليزية','الرياضيات','الفيزياء','الكيمياء','الأحياء','الحاسوب'];
+const LT=['التربية الإسلامية','اللغة العربية','اللغة الإنجليزية','الرياضيات','التاريخ','الجغرافية','الحاسوب'];
+const GR={m1:{t:'الأول المتوسط',s:MD},m2:{t:'الثاني المتوسط',s:MD},s4:{t:'الرابع العلمي',s:SC.concat(['اللغة الكردية','جرائم حزب البعث'])},l4:{t:'الرابع الأدبي',s:LT},s5:{t:'الخامس العلمي',s:SC},l5:{t:'الخامس الأدبي',s:LT.concat(['الفلسفة','الاقتصاد'])}};
+let sel={g:'s4',s:'d'};
+try{const x=JSON.parse(localStorage.getItem('grades-sel')||'null');if(x&&GR[x.g]&&(x.s==='r'||x.s==='d'))sel=x}catch(_){}
+const key=()=>'grades-v2-'+sel.g+'-'+sel.s;
+const preset=()=>GR[sel.g].s.concat(sel.s==='d'?['اللغة الفرنسية']:[]).map(n=>({n,g:['','','','','']}));
+let rows=[];
+function load(){rows=[];try{const s=JSON.parse(localStorage.getItem(key())||'null');if(Array.isArray(s)&&s.length)rows=s}catch(_){}if(!rows.length)rows=preset()}
+load();
+const save=()=>{try{localStorage.setItem(key(),JSON.stringify(rows))}catch(_){}};
+const num=v=>{if(v==='')return null;const x=parseFloat(String(v).replace(',','.'));return isNaN(x)||x<0||x>100?NaN:x};
+const rnd=x=>{const f=x-Math.floor(x);return f>=0.6-1e-9?Math.ceil(x):Math.floor(x)};
+const fx=x=>Number.isInteger(x)?String(x):x.toFixed(2).replace(/0$/,'');
+function calc(r){
+  const g=r.g.map(num);
+  const h1=g[0]!=null&&g[1]!=null&&!isNaN(g[0])&&!isNaN(g[1])?(g[0]+g[1])/2:null;
+  const h2=g[3]!=null&&g[4]!=null&&!isNaN(g[3])&&!isNaN(g[4])?(g[3]+g[4])/2:null;
+  const ok=h1!=null&&h2!=null&&g[2]!=null&&!isNaN(g[2]);
+  return{h1,h2,an:ok?(h1+g[2]+h2)/3:null};
+}
+function h(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==='class')e.className=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v)}for(const c of k.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e}
+const LB=['الفصل الأول شهر 1','الفصل الأول شهر 2','نصف السنة','الفصل الثاني شهر 1','الفصل الثاني شهر 2'];
+function build(){
+  $('#tb').replaceChildren(...rows.map((r,i)=>{
+    const gi=j=>h('td',{},h('input',{class:'g',type:'text',inputmode:'decimal',autocomplete:'off',value:r.g[j],'aria-label':LB[j],onfocus:e=>e.target.select(),oninput:e=>{r.g[j]=e.target.value.trim();e.target.classList.toggle('bad',isNaN(num(r.g[j])));save();update()}}));
+    return h('tr',{},
+      h('td',{class:'sub'},
+        h('textarea',{rows:2,placeholder:'المادة','aria-label':'اسم المادة',onkeydown:e=>{if(e.key==='Enter')e.preventDefault()},oninput:e=>{r.n=e.target.value;save()}},r.n),
+        h('button',{class:'x','aria-label':'حذف المادة',onclick:()=>{rows.splice(i,1);save();build()}},'×')),
+      gi(0),gi(1),h('td',{class:'calc','data-a':i},'—'),gi(2),gi(3),gi(4),h('td',{class:'calc','data-b':i},'—'),h('td',{class:'calc','data-c':i},'—'),h('td',{class:'st','data-d':i},'—'));
+  }));
+  update();
+}
+function update(){
+  const res=rows.map(calc);
+  let done=[],gen=false;
+  rows.forEach((r,i)=>{
+    const c=res[i];
+    $(`[data-a="${i}"]`).textContent=c.h1==null?'—':fx(c.h1);
+    $(`[data-b="${i}"]`).textContent=c.h2==null?'—':fx(c.h2);
+    $(`[data-c="${i}"]`).textContent=c.an==null?'—':fx(c.an);
+    if(c.an!=null)done.push(rnd(c.an));
+  });
+  const all=rows.length>0&&done.length===rows.length;
+  const avg=done.length?done.reduce((a,b)=>a+b,0)/done.length:null;
+  const min=done.length?Math.min(...done):null;
+  if(all)gen=rnd(avg)>=85&&min>=75;
+  rows.forEach((r,i)=>{
+    const c=res[i],el=$(`[data-d="${i}"]`);
+    if(c.an==null){el.textContent='—';el.className='st';return}
+    const v=rnd(c.an);
+    if(gen){el.textContent='معفي';el.className='st y'}
+    else if(v>=90){el.textContent='معفي';el.className='st y'}
+    else{el.textContent='يؤدي';el.className='st'}
+  });
+  const n1=res.filter(c=>c.an!=null).length;
+  const ind=done.filter(v=>v>=90).length;
+  $('#sum').replaceChildren(
+    box('المعدل العام',avg==null?'—':fx(Math.round(avg*100)/100),n1&&!all?'للمواد المكتملة ('+n1+' من '+rows.length+')':''),
+    box('أقل درجة',min==null?'—':min,''),
+    box('الإعفاء العام',!all?'—':gen?'نعم ✓':'لا',all&&!gen?(rnd(avg)<85?'المعدل أقل من 85':'توجد مادة أقل من 75'):'',gen),
+    box('الإعفاء الفردي',n1?ind+' مادة':'—','سعي 90 فأكثر',ind>0&&!gen));
+}
+function box(a,b,c,ok){return h('div',{class:'box'+(ok?' ok':'')},h('small',{},a),h('strong',{},b),c?h('small',{},c):null)}
+$('#add').onclick=()=>{rows.push({n:'',g:['','','','','']});save();build();const i=document.querySelectorAll('td.sub textarea');i[i.length-1].focus()};
+let t;
+$('#rst').onclick=e=>{
+  const b=e.target;
+  if(b.dataset.s){rows.forEach(r=>r.g=['','','','','']);save();build();b.textContent='مسح كل الدرجات';delete b.dataset.s;clearTimeout(t);return}
+  b.dataset.s=1;b.textContent='اضغط مرة ثانية للتأكيد';t=setTimeout(()=>{b.textContent='مسح كل الدرجات';delete b.dataset.s},4000)};
+Object.entries(GR).forEach(([k,v])=>$('#selg').append(h('option',{value:k},v.t)));
+$('#selg').value=sel.g;$('#sels').value=sel.s;
+const chg=()=>{sel={g:$('#selg').value,s:$('#sels').value};try{localStorage.setItem('grades-sel',JSON.stringify(sel))}catch(_){}load();build()};
+$('#selg').onchange=chg;$('#sels').onchange=chg;
+build();
+</script>
+</body>
+</html>
